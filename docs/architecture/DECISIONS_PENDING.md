@@ -5,7 +5,6 @@
 | CRC v1.0, BRD v1.2, SRS draft v0.2 | References only | Confirm final SRS and platform scope. |
 | Mobile and interactive plate extension | Proposed | Approve scope and UI details before feature work. |
 | Official Expo and Vite templates | Technical Lead will add | Record selected Expo SDK, route root, Vite version, and compatible package versions. |
-| API dependency versions | Not selected | Review supported versions and add them to the manifest before installation. |
 | Node version | Node 22 selected in this session | Verify on local machines and in CI. |
 | Firebase Authentication | Proposed | Approve configuration, token verification, role model, and account lifecycle. |
 | Roles and object permissions | Only identifiers listed | Approve exact staff privileges and customer ownership rules. |

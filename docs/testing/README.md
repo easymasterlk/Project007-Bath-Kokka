@@ -1,6 +1,6 @@
 # Local verification
 
-Run these after the Technical Lead adds official templates, reviews package versions, and manually installs dependencies:
+The API dependencies and root lockfile are present. The local API typecheck, lint script, `/health`, `/health/db`, and example endpoint responses have been verified. Run the full repository checklist below after the Technical Lead adds the official mobile and web templates:
 
 1. `node scripts/verify-scaffold.mjs` — all six manifests and required scripts must be present.
 2. `npm run check` and `npm run build:web` — record commands, exit codes, and any failures.
@@ -24,4 +24,4 @@ Screenshots or logs (redacted):
 Open issue:
 ```
 
-No dependency-based commands were run while this structure was created. CI must wait for the root lockfile and complete starter manifests.
+The root lockfile is present. CI still needs complete mobile and web starter manifests before the root `check` script can pass.
