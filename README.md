@@ -4,13 +4,13 @@ Local development foundation for the proposed Bath Kokka food ordering and kitch
 
 ## Current status
 
-The API dependencies are declared in `apps/api/package.json`, and one root `package-lock.json` records the installed versions. The API typecheck, lint script, and local health/example endpoints have been verified. `apps/mobile` and `apps/web` are intentionally empty for the official generators; those apps are not yet runnable. The root `check` script still reports their missing manifests.
+The API and mobile dependencies are declared in their workspace manifests and recorded in one root `package-lock.json`. API health/example endpoints and the mobile TypeScript, lint, Expo compatibility, and Android bundle checks have passed locally. The official Expo SDK 58 starter is in `apps/mobile`; `apps/web` is still empty. The root `check` script therefore still reports the missing web manifest.
 
 ## Architecture
 
 | Workspace | Purpose |
 | --- | --- |
-| `@bath-kokka/mobile` | Expo Router customer and staff mobile UI, pending official template |
+| `@bath-kokka/mobile` | Expo SDK 58 and Expo Router development build placeholder |
 | `@bath-kokka/web` | React + Vite browser UI, pending official template |
 | `@bath-kokka/api` | Hono Worker, local D1 health check, and public example endpoint |
 | `@bath-kokka/shared-types` | Safe shared response and role types |
@@ -22,17 +22,16 @@ No domain routes, authentication, payments, QR tokens, uploads, or pricing are i
 ## Complete the starter locally
 
 1. Use **Node 22 LTS**, the version selected for this repository and recorded in `.nvmrc`.
-2. The Technical Lead adds the official Expo Router + TypeScript template in `apps/mobile` and official React + Vite + TypeScript template in `apps/web` following the supplied `01_MANUAL_DOWNLOADS_AND_FIRST_SCAFFOLD.md`. Preserve each generated manifest's compatible versions and the generated Expo route root. The two target directories are empty and ready for the generators.
+2. The official Expo Router + TypeScript template is already in `apps/mobile`, with its generated `src/app` route root and compatible SDK 58 package versions preserved. The Technical Lead still needs to add the official React + Vite + TypeScript template in `apps/web` following the supplied `01_MANUAL_DOWNLOADS_AND_FIRST_SCAFFOLD.md`.
 
    ```powershell
-   npx create-expo-app@latest apps/mobile --template default --no-install --yes
    npm create vite@latest -- apps/web --template react-ts --no-interactive
    ```
 
    If a generator changes its flags or asks to install packages, check its help and keep installation under Technical Lead control.
 
-3. After those templates arrive, add the mobile placeholder home and auth/customer/kitchen/pickup route groups within the generated route root, and add the web development page with a health-check button. Add the feature subfolders and app-specific `.env.example` files described in the architecture handoff. Set workspace names and working lint/typecheck scripts without changing generated dependencies arbitrarily.
-4. The API already declares `hono`, `wrangler`, `typescript`, and `@cloudflare/workers-types`; their exact resolved versions are in the root lockfile. After the mobile and web templates arrive, the Technical Lead reviews their versions and runs `npm install` from the root to update that one lockfile.
+3. The mobile home screen says `Bath Kokka — Development Build`. Empty auth/customer/kitchen/pickup route groups reserve a place for future work without exposing protected screens. After the web template arrives, add its development page and health-check button, set its workspace name, and add working lint/typecheck scripts while preserving generated dependency pairing.
+4. The API and mobile dependencies are already installed. After the web template arrives, the Technical Lead reviews its versions and runs `npm install` from the root to update the single lockfile.
 5. The Technical Lead runs local checks and records evidence using [testing guidance](docs/testing/README.md). Publishing and cloud setup are separate approvals.
 
 ## Install after cloning
@@ -44,10 +43,24 @@ node --version
 npm.cmd ci
 npm.cmd run typecheck -w @bath-kokka/api
 npm.cmd run lint -w @bath-kokka/api
-npm.cmd run dev:api
+npm.cmd run typecheck -w @bath-kokka/mobile
+npm.cmd run lint -w @bath-kokka/mobile
 ```
 
-`npm.cmd` avoids a Windows PowerShell execution-policy block on `npm.ps1`. In a shell where `npm` works, use `npm ci` and `npm run ...` instead. Run `npm ci` only when the clone includes the root lockfile; it installs from that lockfile without choosing new dependency versions. Do not install separately inside `apps/api`. The root `npm run check` and mobile/web commands cannot pass until the official mobile and web templates are added.
+`npm.cmd` avoids a Windows PowerShell execution-policy block on `npm.ps1`. In a shell where `npm` works, use `npm ci` and `npm run ...` instead. Run `npm ci` only when the clone includes the root lockfile; it installs from that lockfile without choosing new dependency versions. Do not install separately inside an app folder. The root `npm run check` and web commands cannot pass until the official web template is added.
+
+## Run the mobile app with Expo Go
+
+From the repository root in PowerShell, remove any inherited setting that disables TLS certificate verification, then start the mobile workspace:
+
+```powershell
+Remove-Item Env:NODE_TLS_REJECT_UNAUTHORIZED -ErrorAction SilentlyContinue
+npm.cmd run start -w @bath-kokka/mobile -- --go
+```
+
+Scan the QR code with a compatible Expo Go app on an Android phone connected to the same local network. The local Expo CLI starts on port 8081 by default. Use `--go --offline` in place of `--go` if Expo's network checks are unavailable; the local Metro server still starts. Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0` to make downloads work. The app currently shows a development placeholder, not ordering or staff functionality. See the [Expo start guide](https://docs.expo.dev/get-started/start-developing/) for device connection help.
+
+To start the API in a separate terminal, run `npm.cmd run dev:api`. The mobile placeholder does not call it yet.
 
 In a second terminal, check the local API (use the port printed by Wrangler if it differs):
 
@@ -70,6 +83,6 @@ $env:WRANGLER_SEND_METRICS = 'false'
 npm.cmd run dev:api
 ```
 
-After the mobile/web templates are added and the root lockfile is updated, a physical Android device must use the computer's LAN IP in `apps/mobile/.env`, rather than `localhost`. Create `apps/mobile/.env.example` with `EXPO_PUBLIC_API_URL=http://YOUR_PC_LAN_IP:8787` and `apps/web/.env.example` with `VITE_API_URL=http://localhost:8787` after the templates are added. Then the Technical Lead can run `npm.cmd run check` and `npm.cmd run build:web`.
+When the mobile app begins calling the API from a physical Android device, use the computer's LAN IP in `apps/mobile/.env`, rather than `localhost`; `apps/mobile/.env.example` shows the placeholder. Create `apps/web/.env.example` with `VITE_API_URL=http://localhost:8787` after the web template is added. Then the Technical Lead can run `npm.cmd run check` and `npm.cmd run build:web`.
 
 Never put secrets in `EXPO_PUBLIC_*` or `VITE_*`. Real `.env` and `.dev.vars` files are ignored. No real Cloudflare D1 ID or private data is included.

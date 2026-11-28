@@ -8,5 +8,13 @@
     "db:migrate:local": "wrangler d1 migrations apply bath-kokka-dev --local",
     "lint": "tsc --noEmit -p tsconfig.json --noUnusedLocals --noUnusedParameters",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
   }
 }

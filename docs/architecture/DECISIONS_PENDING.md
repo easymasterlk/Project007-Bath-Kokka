@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | CRC v1.0, BRD v1.2, SRS draft v0.2 | References only | Confirm final SRS and platform scope. |
 | Mobile and interactive plate extension | Proposed | Approve scope and UI details before feature work. |
-| Official Expo and Vite templates | Technical Lead will add | Record selected Expo SDK, route root, Vite version, and compatible package versions. |
+| Official app templates | Expo SDK 58 mobile template added; Vite web template pending | Record the selected Vite version and compatible package versions after web scaffolding. |
 | Node version | Node 22 selected in this session | Verify on local machines and in CI. |
 | Firebase Authentication | Proposed | Approve configuration, token verification, role model, and account lifecycle. |
 | Roles and object permissions | Only identifiers listed | Approve exact staff privileges and customer ownership rules. |
@@ -18,4 +18,4 @@
 | D1 schema and backups | Only metadata table | Approve ERD, migrations, backup, and recovery process. |
 | Additional UI and reporting | Placeholders only | Approve specific screens and data access before implementation. |
 
-No table above is evidence of client approval. The current workspace had no official mobile/web templates when the structure was created, so screens, compatible manifests, and app checks remain pending.
+No table above is evidence of client approval. The mobile app is a development placeholder; protected screens and business behavior remain pending. The web template and its checks are still pending.

@@ -1,6 +1,6 @@
 # Local verification
 
-The API dependencies and root lockfile are present. The local API typecheck, lint script, `/health`, `/health/db`, and example endpoint responses have been verified. Run the full repository checklist below after the Technical Lead adds the official mobile and web templates:
+The API and mobile dependencies are present in the root lockfile. The local API checks and endpoint responses, mobile lint and typecheck, Expo dependency check, and Android bundle export have been verified. Run the full repository checklist below after the Technical Lead adds the official web template:
 
 1. `node scripts/verify-scaffold.mjs` — all six manifests and required scripts must be present.
 2. `npm run check` and `npm run build:web` — record commands, exit codes, and any failures.
@@ -24,4 +24,4 @@ Screenshots or logs (redacted):
 Open issue:
 ```
 
-The root lockfile is present. CI still needs complete mobile and web starter manifests before the root `check` script can pass.
+The root lockfile is present. CI still needs the web starter manifest before the root `check` script can pass. Expo Go on a physical Android phone has not yet been verified.
