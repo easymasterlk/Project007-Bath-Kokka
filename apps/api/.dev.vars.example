@@ -1,0 +1,2 @@
+# Placeholder only. Never store real values in a tracked file.
+# The baseline /health endpoints require no environment secrets.

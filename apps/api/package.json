@@ -1,0 +1,12 @@
+{
+  "name": "@bath-kokka/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply bath-kokka-dev --local",
+    "lint": "tsc --noEmit -p tsconfig.json --noUnusedLocals --noUnusedParameters",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

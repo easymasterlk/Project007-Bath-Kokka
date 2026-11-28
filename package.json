@@ -1,0 +1,14 @@
+{
+  "name": "bath-kokka",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:mobile": "npm run start -w @bath-kokka/mobile",
+    "dev:web": "npm run dev -w @bath-kokka/web",
+    "dev:api": "npm run dev -w @bath-kokka/api",
+    "db:migrate:local": "npm run db:migrate:local -w @bath-kokka/api",
+    "build:web": "npm run build -w @bath-kokka/web",
+    "check": "node scripts/verify-scaffold.mjs && npm run lint --workspaces --if-present && npm run typecheck --workspaces --if-present && npm run test --workspaces --if-present"
+  }
+}
