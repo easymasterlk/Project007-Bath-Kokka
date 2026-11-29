@@ -1,0 +1,208 @@
+{
+  "version": "3.3-center-test",
+  "frameWidth": 362,
+  "frameHeight": 272,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 13,
+  "frames": [
+    {
+      "index": 0,
+      "sourceFrame": 1,
+      "durationMs": 125,
+      "plateCenter": {
+        "x": 236.69,
+        "y": 178.0
+      },
+      "spoonCenter": {
+        "x": 145,
+        "y": 214
+      },
+      "carrying": false,
+      "reveal": false
+    },
+    {
+      "index": 1,
+      "sourceFrame": 2,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 232.89,
+        "y": 178.64
+      },
+      "spoonCenter": {
+        "x": 137,
+        "y": 220
+      },
+      "carrying": false,
+      "reveal": false
+    },
+    {
+      "index": 2,
+      "sourceFrame": 3,
+      "durationMs": 180,
+      "plateCenter": {
+        "x": 230.05,
+        "y": 179.29
+      },
+      "spoonCenter": {
+        "x": 127,
+        "y": 239
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 3,
+      "sourceFrame": 7,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 232.19,
+        "y": 178.29
+      },
+      "spoonCenter": {
+        "x": 137,
+        "y": 232
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 4,
+      "sourceFrame": 8,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 228.03,
+        "y": 178.37
+      },
+      "spoonCenter": {
+        "x": 132,
+        "y": 211
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 5,
+      "sourceFrame": 9,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 237.34,
+        "y": 178.28
+      },
+      "spoonCenter": {
+        "x": 160,
+        "y": 188
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 6,
+      "sourceFrame": 10,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 234.86,
+        "y": 178.71
+      },
+      "spoonCenter": {
+        "x": 166,
+        "y": 171
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 7,
+      "sourceFrame": 11,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 232.96,
+        "y": 178.7
+      },
+      "spoonCenter": {
+        "x": 173,
+        "y": 162
+      },
+      "carrying": true,
+      "reveal": false
+    },
+    {
+      "index": 8,
+      "sourceFrame": 12,
+      "durationMs": 180,
+      "plateCenter": {
+        "x": 229.16,
+        "y": 178.8
+      },
+      "spoonCenter": {
+        "x": 184,
+        "y": 153
+      },
+      "carrying": false,
+      "reveal": true
+    },
+    {
+      "index": 9,
+      "sourceFrame": 13,
+      "durationMs": 145,
+      "plateCenter": {
+        "x": 237.35,
+        "y": 179.04
+      },
+      "spoonCenter": {
+        "x": 199,
+        "y": 144
+      },
+      "carrying": false,
+      "reveal": false
+    },
+    {
+      "index": 10,
+      "sourceFrame": 14,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 235.73,
+        "y": 178.98
+      },
+      "spoonCenter": {
+        "x": 165,
+        "y": 163
+      },
+      "carrying": false,
+      "reveal": false
+    },
+    {
+      "index": 11,
+      "sourceFrame": 15,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 232.04,
+        "y": 179.18
+      },
+      "spoonCenter": {
+        "x": 138,
+        "y": 192
+      },
+      "carrying": false,
+      "reveal": false
+    },
+    {
+      "index": 12,
+      "sourceFrame": 16,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 229.04,
+        "y": 179.2
+      },
+      "spoonCenter": {
+        "x": 135,
+        "y": 211
+      },
+      "carrying": false,
+      "reveal": false
+    }
+  ],
+  "notes": [
+    "Screen-centerward test using selected raw RGBA poses. Three clipped poses omitted. Spoon anchors approximate; device tuning required. Not a final production animation."
+  ]
+}

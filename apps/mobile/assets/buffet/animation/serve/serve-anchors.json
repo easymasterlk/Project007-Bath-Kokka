@@ -1,0 +1,386 @@
+{
+  "canvas": {
+    "width": 640,
+    "height": 585
+  },
+  "coordinateSpace": "normalized to arm canvas (0..1)",
+  "frameDurationMs": 40,
+  "note": "Prototype deformation. Begin at idle pose (reverse reach frames with food attached first). Play forward through revealFrame, then reverse frames without food. No physical food simulation. Coordinates for girl-body asset, adjust scene layout before production.",
+  "sequences": {
+    "rice": {
+      "target": {
+        "x": 0.6640625,
+        "y": 0.6256410256410256
+      },
+      "revealFrame": 10,
+      "frames": [
+        {
+          "file": "serve-rice-00.png",
+          "spoonX": 0.32031,
+          "spoonY": 0.90256,
+          "angleDeg": -0.0
+        },
+        {
+          "file": "serve-rice-01.png",
+          "spoonX": 0.33905,
+          "spoonY": 0.89727,
+          "angleDeg": -1.97
+        },
+        {
+          "file": "serve-rice-02.png",
+          "spoonX": 0.38732,
+          "spoonY": 0.88001,
+          "angleDeg": -7.18
+        },
+        {
+          "file": "serve-rice-03.png",
+          "spoonX": 0.45219,
+          "spoonY": 0.84781,
+          "angleDeg": -14.54
+        },
+        {
+          "file": "serve-rice-04.png",
+          "spoonX": 0.52052,
+          "spoonY": 0.80048,
+          "angleDeg": -22.97
+        },
+        {
+          "file": "serve-rice-05.png",
+          "spoonX": 0.5811,
+          "spoonY": 0.74324,
+          "angleDeg": -31.41
+        },
+        {
+          "file": "serve-rice-06.png",
+          "spoonX": 0.62671,
+          "spoonY": 0.68634,
+          "angleDeg": -38.76
+        },
+        {
+          "file": "serve-rice-07.png",
+          "spoonX": 0.65452,
+          "spoonY": 0.64279,
+          "angleDeg": -43.97
+        },
+        {
+          "file": "serve-rice-08.png",
+          "spoonX": 0.66406,
+          "spoonY": 0.62564,
+          "angleDeg": -45.94
+        },
+        {
+          "file": "serve-rice-09.png",
+          "spoonX": 0.66406,
+          "spoonY": 0.63248,
+          "angleDeg": -45.39
+        },
+        {
+          "file": "serve-rice-10.png",
+          "spoonX": 0.66406,
+          "spoonY": 0.63932,
+          "angleDeg": -44.84
+        }
+      ]
+    },
+    "c1": {
+      "target": {
+        "x": 0.553125,
+        "y": 0.6017094017094017
+      },
+      "revealFrame": 10,
+      "frames": [
+        {
+          "file": "serve-c1-00.png",
+          "spoonX": 0.32031,
+          "spoonY": 0.90256,
+          "angleDeg": -0.0
+        },
+        {
+          "file": "serve-c1-01.png",
+          "spoonX": 0.33573,
+          "spoonY": 0.89313,
+          "angleDeg": -1.72
+        },
+        {
+          "file": "serve-c1-02.png",
+          "spoonX": 0.37427,
+          "spoonY": 0.8661,
+          "angleDeg": -6.24
+        },
+        {
+          "file": "serve-c1-03.png",
+          "spoonX": 0.42328,
+          "spoonY": 0.82313,
+          "angleDeg": -12.64
+        },
+        {
+          "file": "serve-c1-04.png",
+          "spoonX": 0.47105,
+          "spoonY": 0.76828,
+          "angleDeg": -19.98
+        },
+        {
+          "file": "serve-c1-05.png",
+          "spoonX": 0.50944,
+          "spoonY": 0.70907,
+          "angleDeg": -27.32
+        },
+        {
+          "file": "serve-c1-06.png",
+          "spoonX": 0.5351,
+          "spoonY": 0.65518,
+          "angleDeg": -33.72
+        },
+        {
+          "file": "serve-c1-07.png",
+          "spoonX": 0.54885,
+          "spoonY": 0.61644,
+          "angleDeg": -38.24
+        },
+        {
+          "file": "serve-c1-08.png",
+          "spoonX": 0.55312,
+          "spoonY": 0.60171,
+          "angleDeg": -39.96
+        },
+        {
+          "file": "serve-c1-09.png",
+          "spoonX": 0.55312,
+          "spoonY": 0.60855,
+          "angleDeg": -39.33
+        },
+        {
+          "file": "serve-c1-10.png",
+          "spoonX": 0.55312,
+          "spoonY": 0.61538,
+          "angleDeg": -38.71
+        }
+      ]
+    },
+    "c2": {
+      "target": {
+        "x": 0.7703125,
+        "y": 0.6
+      },
+      "revealFrame": 10,
+      "frames": [
+        {
+          "file": "serve-c2-00.png",
+          "spoonX": 0.32031,
+          "spoonY": 0.90256,
+          "angleDeg": -0.0
+        },
+        {
+          "file": "serve-c2-01.png",
+          "spoonX": 0.34283,
+          "spoonY": 0.90023,
+          "angleDeg": -2.3
+        },
+        {
+          "file": "serve-c2-02.png",
+          "spoonX": 0.40198,
+          "spoonY": 0.88924,
+          "angleDeg": -8.35
+        },
+        {
+          "file": "serve-c2-03.png",
+          "spoonX": 0.48401,
+          "spoonY": 0.86179,
+          "angleDeg": -16.9
+        },
+        {
+          "file": "serve-c2-04.png",
+          "spoonX": 0.57345,
+          "spoonY": 0.81349,
+          "angleDeg": -26.71
+        },
+        {
+          "file": "serve-c2-05.png",
+          "spoonX": 0.65523,
+          "spoonY": 0.74813,
+          "angleDeg": -36.52
+        },
+        {
+          "file": "serve-c2-06.png",
+          "spoonX": 0.71815,
+          "spoonY": 0.67831,
+          "angleDeg": -45.07
+        },
+        {
+          "file": "serve-c2-07.png",
+          "spoonX": 0.75696,
+          "spoonY": 0.62246,
+          "angleDeg": -51.13
+        },
+        {
+          "file": "serve-c2-08.png",
+          "spoonX": 0.77031,
+          "spoonY": 0.6,
+          "angleDeg": -53.42
+        },
+        {
+          "file": "serve-c2-09.png",
+          "spoonX": 0.77031,
+          "spoonY": 0.60684,
+          "angleDeg": -52.9
+        },
+        {
+          "file": "serve-c2-10.png",
+          "spoonX": 0.77031,
+          "spoonY": 0.61368,
+          "angleDeg": -52.38
+        }
+      ]
+    },
+    "c3": {
+      "target": {
+        "x": 0.5625,
+        "y": 0.6888888888888889
+      },
+      "revealFrame": 10,
+      "frames": [
+        {
+          "file": "serve-c3-00.png",
+          "spoonX": 0.32031,
+          "spoonY": 0.90256,
+          "angleDeg": -0.0
+        },
+        {
+          "file": "serve-c3-01.png",
+          "spoonX": 0.33363,
+          "spoonY": 0.89655,
+          "angleDeg": -1.44
+        },
+        {
+          "file": "serve-c3-02.png",
+          "spoonX": 0.36768,
+          "spoonY": 0.87905,
+          "angleDeg": -5.25
+        },
+        {
+          "file": "serve-c3-03.png",
+          "spoonX": 0.41299,
+          "spoonY": 0.85048,
+          "angleDeg": -10.62
+        },
+        {
+          "file": "serve-c3-04.png",
+          "spoonX": 0.46046,
+          "spoonY": 0.81275,
+          "angleDeg": -16.79
+        },
+        {
+          "file": "serve-c3-05.png",
+          "spoonX": 0.50274,
+          "spoonY": 0.77041,
+          "angleDeg": -22.95
+        },
+        {
+          "file": "serve-c3-06.png",
+          "spoonX": 0.53512,
+          "spoonY": 0.73032,
+          "angleDeg": -28.33
+        },
+        {
+          "file": "serve-c3-07.png",
+          "spoonX": 0.55539,
+          "spoonY": 0.70048,
+          "angleDeg": -32.13
+        },
+        {
+          "file": "serve-c3-08.png",
+          "spoonX": 0.5625,
+          "spoonY": 0.68889,
+          "angleDeg": -33.57
+        },
+        {
+          "file": "serve-c3-09.png",
+          "spoonX": 0.5625,
+          "spoonY": 0.69573,
+          "angleDeg": -33.08
+        },
+        {
+          "file": "serve-c3-10.png",
+          "spoonX": 0.5625,
+          "spoonY": 0.70256,
+          "angleDeg": -32.59
+        }
+      ]
+    },
+    "c4": {
+      "target": {
+        "x": 0.7765625,
+        "y": 0.6803418803418804
+      },
+      "revealFrame": 10,
+      "frames": [
+        {
+          "file": "serve-c4-00.png",
+          "spoonX": 0.32031,
+          "spoonY": 0.90256,
+          "angleDeg": -0.0
+        },
+        {
+          "file": "serve-c4-01.png",
+          "spoonX": 0.34091,
+          "spoonY": 0.90267,
+          "angleDeg": -2.06
+        },
+        {
+          "file": "serve-c4-02.png",
+          "spoonX": 0.39575,
+          "spoonY": 0.8989,
+          "angleDeg": -7.49
+        },
+        {
+          "file": "serve-c4-03.png",
+          "spoonX": 0.47374,
+          "spoonY": 0.88326,
+          "angleDeg": -15.16
+        },
+        {
+          "file": "serve-c4-04.png",
+          "spoonX": 0.56195,
+          "spoonY": 0.85023,
+          "angleDeg": -23.95
+        },
+        {
+          "file": "serve-c4-05.png",
+          "spoonX": 0.64652,
+          "spoonY": 0.80111,
+          "angleDeg": -32.75
+        },
+        {
+          "file": "serve-c4-06.png",
+          "spoonX": 0.71539,
+          "spoonY": 0.74549,
+          "angleDeg": -40.42
+        },
+        {
+          "file": "serve-c4-07.png",
+          "spoonX": 0.76042,
+          "spoonY": 0.69929,
+          "angleDeg": -45.85
+        },
+        {
+          "file": "serve-c4-08.png",
+          "spoonX": 0.77656,
+          "spoonY": 0.68034,
+          "angleDeg": -47.91
+        },
+        {
+          "file": "serve-c4-09.png",
+          "spoonX": 0.77656,
+          "spoonY": 0.68718,
+          "angleDeg": -47.45
+        },
+        {
+          "file": "serve-c4-10.png",
+          "spoonX": 0.77656,
+          "spoonY": 0.69402,
+          "angleDeg": -46.99
+        }
+      ]
+    }
+  }
+}

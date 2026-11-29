@@ -3,7 +3,7 @@
 | Topic | Current status | Decision needed |
 | --- | --- | --- |
 | CRC v1.0, BRD v1.2, SRS draft v0.2 | References only | Confirm final SRS and platform scope. |
-| Mobile and interactive plate extension | Proposed | Approve scope and UI details before feature work. |
+| Mobile and interactive plate extension | Public UI preview only | Approve scope, interactions, and UI details before real feature work. |
 | Official app templates | Expo SDK 58 mobile template added; Vite web template pending | Record the selected Vite version and compatible package versions after web scaffolding. |
 | Node version | Node 22 selected in this session | Verify on local machines and in CI. |
 | Firebase Authentication | Proposed | Approve configuration, token verification, role model, and account lifecycle. |

@@ -1,0 +1,395 @@
+{
+  "version": "3.4-right-composite",
+  "frameWidth": 372,
+  "frameHeight": 272,
+  "columns": 5,
+  "rows": 5,
+  "frameCount": 21,
+  "frames": [
+    {
+      "index": 0,
+      "sourceFrame": 1,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 243.49,
+        "y": 192.09
+      },
+      "plateLeafBounds": {
+        "x": 189,
+        "y": 174,
+        "width": 110,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 153,
+        "y": 226
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "reach"
+    },
+    {
+      "spoonCenter": {
+        "x": 166.06,
+        "y": 187.92
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": false,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 1
+    },
+    {
+      "spoonCenter": {
+        "x": 204.6,
+        "y": 210.06
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": false,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 2
+    },
+    {
+      "spoonCenter": {
+        "x": 217.72,
+        "y": 233.02
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": false,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 3
+    },
+    {
+      "spoonCenter": {
+        "x": 234.94,
+        "y": 246.14
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": false,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 4
+    },
+    {
+      "spoonCenter": {
+        "x": 237.4,
+        "y": 248.6
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": false,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 5
+    },
+    {
+      "spoonCenter": {
+        "x": 239.04,
+        "y": 250.24
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": true,
+      "reveal": false,
+      "durationMs": 120,
+      "index": 6
+    },
+    {
+      "spoonCenter": {
+        "x": 229.2,
+        "y": 240.4
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": true,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 7
+    },
+    {
+      "spoonCenter": {
+        "x": 232.48,
+        "y": 220.72
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": true,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 8
+    },
+    {
+      "spoonCenter": {
+        "x": 216.08,
+        "y": 184.64
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": true,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 9
+    },
+    {
+      "spoonCenter": {
+        "x": 220.18,
+        "y": 154.3
+      },
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "carrying": true,
+      "reveal": false,
+      "durationMs": 80,
+      "index": 10
+    },
+    {
+      "index": 11,
+      "sourceFrame": 8,
+      "durationMs": 95,
+      "plateCenter": {
+        "x": 246.85,
+        "y": 192.97
+      },
+      "plateLeafBounds": {
+        "x": 192,
+        "y": 174,
+        "width": 109,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 220,
+        "y": 170
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 12,
+      "sourceFrame": 9,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 245.77,
+        "y": 193.74
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 176,
+        "width": 110,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 235,
+        "y": 171
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 13,
+      "sourceFrame": 10,
+      "durationMs": 110,
+      "plateCenter": {
+        "x": 244.84,
+        "y": 192.65
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 175,
+        "width": 111,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 235,
+        "y": 163
+      },
+      "carrying": false,
+      "reveal": true,
+      "phase": "pour"
+    },
+    {
+      "index": 14,
+      "sourceFrame": 11,
+      "durationMs": 140,
+      "plateCenter": {
+        "x": 244.92,
+        "y": 192.77
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 175,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 228,
+        "y": 160
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "pour"
+    },
+    {
+      "index": 15,
+      "sourceFrame": 12,
+      "durationMs": 120,
+      "plateCenter": {
+        "x": 245.32,
+        "y": 191.92
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 175,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 227,
+        "y": 145
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "pour"
+    },
+    {
+      "index": 16,
+      "sourceFrame": 13,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 245.0,
+        "y": 193.02
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 176,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 205,
+        "y": 108
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 17,
+      "sourceFrame": 14,
+      "durationMs": 95,
+      "plateCenter": {
+        "x": 244.73,
+        "y": 193.04
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 176,
+        "width": 111,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 177,
+        "y": 181
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 18,
+      "sourceFrame": 15,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 243.92,
+        "y": 192.76
+      },
+      "plateLeafBounds": {
+        "x": 189,
+        "y": 175,
+        "width": 111,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 137,
+        "y": 212
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 19,
+      "sourceFrame": 16,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 244.51,
+        "y": 192.94
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 176,
+        "width": 111,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 168,
+        "y": 214
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 20,
+      "sourceFrame": 1,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 243.49,
+        "y": 192.09
+      },
+      "plateLeafBounds": {
+        "x": 189,
+        "y": 174,
+        "width": 110,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 153,
+        "y": 226
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "reach"
+    }
+  ],
+  "notes": [
+    "Rightward arm composited from photographic source on approved left character, with common approved pour and return. Uniform scale, no stretching. Anchors manually estimated."
+  ]
+}

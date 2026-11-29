@@ -1,0 +1,326 @@
+{
+  "version": "3-left-test",
+  "frameWidth": 372,
+  "frameHeight": 272,
+  "columns": 4,
+  "rows": 4,
+  "frameCount": 14,
+  "durationMs": 1585,
+  "source": "generated 16-frame GIF (palette-limited); original frames 3 and 4 omitted due to spoon clipping",
+  "notes": [
+    "Full character frames include the empty plate, not food. Do not layer over the old girl-body or arm.",
+    "Plate green-leaf centroids measured per frame. Spoon anchors approximate manual estimates; adjust during integration.",
+    "One screen-left scoop and one pour destination only; center/right and all four plate destinations not yet provided.",
+    "Visual QA only; not tested in Expo Go."
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "sourceFrame": 1,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 243.49,
+        "y": 192.09
+      },
+      "plateLeafBounds": {
+        "x": 189,
+        "y": 174,
+        "width": 110,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 153,
+        "y": 226
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "reach"
+    },
+    {
+      "index": 1,
+      "sourceFrame": 2,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 243.23,
+        "y": 192.15
+      },
+      "plateLeafBounds": {
+        "x": 188,
+        "y": 174,
+        "width": 112,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 133,
+        "y": 235
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "reach"
+    },
+    {
+      "index": 2,
+      "sourceFrame": 5,
+      "durationMs": 170,
+      "plateCenter": {
+        "x": 245.14,
+        "y": 192.15
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 174,
+        "width": 109,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 94,
+        "y": 254
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "scoop"
+    },
+    {
+      "index": 3,
+      "sourceFrame": 6,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 244.6,
+        "y": 192.0
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 174,
+        "width": 109,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 153,
+        "y": 231
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 4,
+      "sourceFrame": 7,
+      "durationMs": 95,
+      "plateCenter": {
+        "x": 245.77,
+        "y": 192.4
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 174,
+        "width": 111,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 197,
+        "y": 174
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 5,
+      "sourceFrame": 8,
+      "durationMs": 95,
+      "plateCenter": {
+        "x": 246.85,
+        "y": 192.97
+      },
+      "plateLeafBounds": {
+        "x": 192,
+        "y": 174,
+        "width": 109,
+        "height": 37
+      },
+      "spoonCenter": {
+        "x": 220,
+        "y": 170
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 6,
+      "sourceFrame": 9,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 245.77,
+        "y": 193.74
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 176,
+        "width": 110,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 235,
+        "y": 171
+      },
+      "carrying": true,
+      "reveal": false,
+      "phase": "transfer"
+    },
+    {
+      "index": 7,
+      "sourceFrame": 10,
+      "durationMs": 110,
+      "plateCenter": {
+        "x": 244.84,
+        "y": 192.65
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 175,
+        "width": 111,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 235,
+        "y": 163
+      },
+      "carrying": false,
+      "reveal": true,
+      "phase": "pour"
+    },
+    {
+      "index": 8,
+      "sourceFrame": 11,
+      "durationMs": 140,
+      "plateCenter": {
+        "x": 244.92,
+        "y": 192.77
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 175,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 228,
+        "y": 160
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "pour"
+    },
+    {
+      "index": 9,
+      "sourceFrame": 12,
+      "durationMs": 120,
+      "plateCenter": {
+        "x": 245.32,
+        "y": 191.92
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 175,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 227,
+        "y": 145
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "pour"
+    },
+    {
+      "index": 10,
+      "sourceFrame": 13,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 245.0,
+        "y": 193.02
+      },
+      "plateLeafBounds": {
+        "x": 191,
+        "y": 176,
+        "width": 110,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 205,
+        "y": 108
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 11,
+      "sourceFrame": 14,
+      "durationMs": 95,
+      "plateCenter": {
+        "x": 244.73,
+        "y": 193.04
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 176,
+        "width": 111,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 177,
+        "y": 181
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 12,
+      "sourceFrame": 15,
+      "durationMs": 100,
+      "plateCenter": {
+        "x": 243.92,
+        "y": 192.76
+      },
+      "plateLeafBounds": {
+        "x": 189,
+        "y": 175,
+        "width": 111,
+        "height": 36
+      },
+      "spoonCenter": {
+        "x": 137,
+        "y": 212
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    },
+    {
+      "index": 13,
+      "sourceFrame": 16,
+      "durationMs": 130,
+      "plateCenter": {
+        "x": 244.51,
+        "y": 192.94
+      },
+      "plateLeafBounds": {
+        "x": 190,
+        "y": 176,
+        "width": 111,
+        "height": 35
+      },
+      "spoonCenter": {
+        "x": 168,
+        "y": 214
+      },
+      "carrying": false,
+      "reveal": false,
+      "phase": "return"
+    }
+  ]
+}

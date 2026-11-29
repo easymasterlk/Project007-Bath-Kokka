@@ -30,7 +30,7 @@ No domain routes, authentication, payments, QR tokens, uploads, or pricing are i
 
    If a generator changes its flags or asks to install packages, check its help and keep installation under Technical Lead control.
 
-3. The mobile home screen says `Bath Kokka — Development Build`. Empty auth/customer/kitchen/pickup route groups reserve a place for future work without exposing protected screens. After the web template arrives, add its development page and health-check button, set its workspace name, and add working lint/typecheck scripts while preserving generated dependency pairing.
+3. The mobile Home tab now shows a public build-plate UI preview from `src/app/(customer)/build-plate.tsx`, including the local buffet image. The route group does not grant access, and ordering is disabled. Empty auth/kitchen/pickup groups reserve a place for future work without exposing protected screens. After the web template arrives, add its development page and health-check button, set its workspace name, and add working lint/typecheck scripts while preserving generated dependency pairing.
 4. The API and mobile dependencies are already installed. After the web template arrives, the Technical Lead reviews its versions and runs `npm install` from the root to update the single lockfile.
 5. The Technical Lead runs local checks and records evidence using [testing guidance](docs/testing/README.md). Publishing and cloud setup are separate approvals.
 
@@ -58,7 +58,7 @@ Remove-Item Env:NODE_TLS_REJECT_UNAUTHORIZED -ErrorAction SilentlyContinue
 npm.cmd run start -w @bath-kokka/mobile -- --go
 ```
 
-Scan the QR code with a compatible Expo Go app on an Android phone connected to the same local network. The local Expo CLI starts on port 8081 by default. Use `--go --offline` in place of `--go` if Expo's network checks are unavailable; the local Metro server still starts. Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0` to make downloads work. The app currently shows a development placeholder, not ordering or staff functionality. See the [Expo start guide](https://docs.expo.dev/get-started/start-developing/) for device connection help.
+Scan the QR code with a compatible Expo Go app on an Android phone connected to the same local network. The local Expo CLI starts on port 8081 by default. If an earlier development server is still running, stop it with Ctrl+C and restart Expo with `--go --clear` to refresh the route tree and asset cache. Use `--go --offline` in place of `--go` if Expo's network checks are unavailable; the local Metro server still starts. Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0` to make downloads work. The app currently shows a build-plate preview, not ordering or staff functionality. See the [Expo start guide](https://docs.expo.dev/get-started/start-developing/) for device connection help.
 
 To start the API in a separate terminal, run `npm.cmd run dev:api`. The mobile placeholder does not call it yet.
 

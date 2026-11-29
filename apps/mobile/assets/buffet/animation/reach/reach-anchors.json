@@ -1,0 +1,179 @@
+{
+  "canvas": {
+    "width": 640,
+    "height": 585
+  },
+  "coordinateSpace": "normalized to arm canvas (0..1)",
+  "frameDurationMs": 40,
+  "note": "Prototype geometric deformation; match body and frame render box exactly. Reverse frames to return. Not filmed motion.",
+  "sequences": {
+    "left": [
+      {
+        "file": "reach-left-00.png",
+        "spoonX": 0.32031,
+        "spoonY": 0.90256,
+        "angleDeg": 0.0
+      },
+      {
+        "file": "reach-left-01.png",
+        "spoonX": 0.31458,
+        "spoonY": 0.90356,
+        "angleDeg": 0.99
+      },
+      {
+        "file": "reach-left-02.png",
+        "spoonX": 0.29926,
+        "spoonY": 0.90559,
+        "angleDeg": 3.59
+      },
+      {
+        "file": "reach-left-03.png",
+        "spoonX": 0.27716,
+        "spoonY": 0.90696,
+        "angleDeg": 7.28
+      },
+      {
+        "file": "reach-left-04.png",
+        "spoonX": 0.25126,
+        "spoonY": 0.90634,
+        "angleDeg": 11.5
+      },
+      {
+        "file": "reach-left-05.png",
+        "spoonX": 0.22491,
+        "spoonY": 0.90333,
+        "angleDeg": 15.72
+      },
+      {
+        "file": "reach-left-06.png",
+        "spoonX": 0.20166,
+        "spoonY": 0.89875,
+        "angleDeg": 19.41
+      },
+      {
+        "file": "reach-left-07.png",
+        "spoonX": 0.18511,
+        "spoonY": 0.89439,
+        "angleDeg": 22.01
+      },
+      {
+        "file": "reach-left-08.png",
+        "spoonX": 0.17883,
+        "spoonY": 0.8925,
+        "angleDeg": 23.0
+      }
+    ],
+    "center": [
+      {
+        "file": "reach-center-00.png",
+        "spoonX": 0.32031,
+        "spoonY": 0.90256,
+        "angleDeg": -0.0
+      },
+      {
+        "file": "reach-center-01.png",
+        "spoonX": 0.32792,
+        "spoonY": 0.90131,
+        "angleDeg": -0.64
+      },
+      {
+        "file": "reach-center-02.png",
+        "spoonX": 0.3479,
+        "spoonY": 0.89742,
+        "angleDeg": -2.34
+      },
+      {
+        "file": "reach-center-03.png",
+        "spoonX": 0.37586,
+        "spoonY": 0.89048,
+        "angleDeg": -4.75
+      },
+      {
+        "file": "reach-center-04.png",
+        "spoonX": 0.40742,
+        "spoonY": 0.88048,
+        "angleDeg": -7.5
+      },
+      {
+        "file": "reach-center-05.png",
+        "spoonX": 0.43833,
+        "spoonY": 0.86836,
+        "angleDeg": -10.25
+      },
+      {
+        "file": "reach-center-06.png",
+        "spoonX": 0.46465,
+        "spoonY": 0.85608,
+        "angleDeg": -12.66
+      },
+      {
+        "file": "reach-center-07.png",
+        "spoonX": 0.48286,
+        "spoonY": 0.84647,
+        "angleDeg": -14.36
+      },
+      {
+        "file": "reach-center-08.png",
+        "spoonX": 0.48967,
+        "spoonY": 0.84262,
+        "angleDeg": -15.0
+      }
+    ],
+    "right": [
+      {
+        "file": "reach-right-00.png",
+        "spoonX": 0.32031,
+        "spoonY": 0.90256,
+        "angleDeg": -0.0
+      },
+      {
+        "file": "reach-right-01.png",
+        "spoonX": 0.33114,
+        "spoonY": 0.90514,
+        "angleDeg": -0.64
+      },
+      {
+        "file": "reach-right-02.png",
+        "spoonX": 0.36046,
+        "spoonY": 0.91043,
+        "angleDeg": -2.34
+      },
+      {
+        "file": "reach-right-03.png",
+        "spoonX": 0.40351,
+        "spoonY": 0.91396,
+        "angleDeg": -4.75
+      },
+      {
+        "file": "reach-right-04.png",
+        "spoonX": 0.45456,
+        "spoonY": 0.91195,
+        "angleDeg": -7.5
+      },
+      {
+        "file": "reach-right-05.png",
+        "spoonX": 0.50659,
+        "spoonY": 0.90313,
+        "angleDeg": -10.25
+      },
+      {
+        "file": "reach-right-06.png",
+        "spoonX": 0.55209,
+        "spoonY": 0.8897,
+        "angleDeg": -12.66
+      },
+      {
+        "file": "reach-right-07.png",
+        "spoonX": 0.58398,
+        "spoonY": 0.87693,
+        "angleDeg": -14.36
+      },
+      {
+        "file": "reach-right-08.png",
+        "spoonX": 0.59596,
+        "spoonY": 0.87139,
+        "angleDeg": -15.0
+      }
+    ]
+  }
+}
