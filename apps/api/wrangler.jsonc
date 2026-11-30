@@ -6,8 +6,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "bath-kokka-dev",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "bath_kokka_db",
+      "database_id": "607136fa-02ef-43cb-80cd-42c21d684a67",
       "migrations_dir": "migrations"
     }
   ]
