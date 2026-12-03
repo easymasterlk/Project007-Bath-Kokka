@@ -66,3 +66,45 @@ export const staffPickupAssignments = sqliteTable('staff_pickup_assignments', {
   assignedAt: text('assigned_at').notNull(),
 }, t => [primaryKey({ columns: [t.staffId, t.pickupPointId] })]);
 
+export const foodCategory = sqliteTable('food_category', {
+    id: id(),
+    categoryName: text('category_name').notNull(),
+    category_type: text('category_type').notNull()
+});
+
+export const foodItem = sqliteTable('food_item', {
+    id: id(),
+    itemName: text('item_name').notNull(),
+    itemCategory: text('item_category').notNull().references(() => foodCategory.id),
+    baseUnit: text('base_unit').notNull()
+});
+
+export const ingredient = sqliteTable('ingredient', {
+    id: id(),
+    ingredientName: text('ingredient_name').notNull(),
+    ingredientCategory: text('ingredient_category').notNull(),
+    baseUnit: text('base_unit').notNull()
+});
+
+export const dailyMenu = sqliteTable('daily_menu', {
+    id: id(),
+    menuDate: text('menu_date').notNull(),
+    meal_category: text('meal_category').notNull(),
+    menu_status: text('menu_status').notNull(),
+    service_status: text('service_status').notNull()
+});
+
+
+export const recipeIngredient = sqliteTable('recipe_ingredient', {
+    id: id(),
+    itemId: text('item_id').notNull().references(() => foodItem.id),
+    ingredientId: text('ingredient_id').notNull().references(() => ingredient.id),
+    portionSize: text('portion_size').notNull(),
+    quantity: real('quantity').notNull(),
+    unit: text('unit').notNull()
+});
+
+export const dailyMenuItem = sqliteTable('daily_menu_item', {
+    itemId: text('item_id').notNull().references(() => foodItem.id),
+    menuId: text('menu_id').notNull().references(() => dailyMenu.id)
+});
