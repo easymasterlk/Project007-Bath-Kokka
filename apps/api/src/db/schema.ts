@@ -7,7 +7,8 @@
  * Status values and feature policies must be finalized with client; not enforced
  * by TypeScript unions alone. API must validate all inputs and transitions.
  */
-import { sqliteTable, text, integer, real, primaryKey, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, primaryKey, check, unique, uniqueIndex, index } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
 
 const id = () => text('id').primaryKey().notNull(); // API generates UUID
 const created = () => text('created_at').notNull();
@@ -66,25 +67,52 @@ export const staffPickupAssignments = sqliteTable('staff_pickup_assignments', {
   assignedAt: text('assigned_at').notNull(),
 }, t => [primaryKey({ columns: [t.staffId, t.pickupPointId] })]);
 
+
+
 export const foodCategory = sqliteTable('food_category', {
     id: id(),
     categoryName: text('category_name').notNull(),
     category_type: text('category_type').notNull()
-});
+},  (table) => [
+    unique('food_category_unique')
+        .on(table.categoryName, table.category_type),
+
+    check('category_name_not_empty',
+        sql`length(trim(${table.categoryName})) > 0`)
+]);
+
+
+
 
 export const foodItem = sqliteTable('food_item', {
     id: id(),
     itemName: text('item_name').notNull(),
     itemCategory: text('item_category').notNull().references(() => foodCategory.id),
     baseUnit: text('base_unit').notNull()
-});
+},  (table) => [
+    check('item_name_not_empty',
+        sql`length(trim(${table.itemName})) > 0`),
+
+    index('food_item_category_idx')
+        .on(table.itemCategory)
+]);
+
 
 export const ingredient = sqliteTable('ingredient', {
     id: id(),
     ingredientName: text('ingredient_name').notNull(),
     ingredientCategory: text('ingredient_category').notNull(),
     baseUnit: text('base_unit').notNull()
-});
+}, (table) => [
+    check('ingredient_name_not_empty',
+        sql`length(trim(${table.ingredientName})) > 0`),
+
+    check('ingredient_base_unit_check',
+        sql`${table.baseUnit} IN ('g', 'ml', 'count')`)
+]);
+
+
+
 
 export const dailyMenu = sqliteTable('daily_menu', {
     id: id(),
@@ -92,7 +120,22 @@ export const dailyMenu = sqliteTable('daily_menu', {
     meal_category: text('meal_category').notNull(),
     menu_status: text('menu_status').notNull(),
     service_status: text('service_status').notNull()
-});
+}, (table) => [
+    unique('daily_menu_date_meal_unique')
+        .on(table.menuDate, table.meal_category),
+
+    check('meal_category_check',
+        sql`${table.meal_category}
+            IN ('breakfast', 'lunch', 'dinner')`),
+
+    check('menu_status_check',
+        sql`${table.menu_status}
+            IN ('draft', 'published', 'closed')`),
+
+    check('service_status_check',
+        sql`${table.service_status}
+            IN ('open', 'closed')`)
+]);
 
 
 export const recipeIngredient = sqliteTable('recipe_ingredient', {
@@ -102,9 +145,39 @@ export const recipeIngredient = sqliteTable('recipe_ingredient', {
     portionSize: text('portion_size').notNull(),
     quantity: real('quantity').notNull(),
     unit: text('unit').notNull()
-});
+}, (table) => [
+    unique('recipe_ingredient_unique')
+        .on(
+            table.itemId,
+            table.ingredientId,
+            table.portionSize
+        ),
+
+    check('recipe_quantity_positive',
+        sql`typeof(${table.quantity})
+            IN ('integer', 'real')
+            AND ${table.quantity} > 0`),
+
+    check('recipe_portion_size_check',
+        sql`${table.portionSize}
+            IN ('normal', 'large', 'xl')`),
+
+    check('recipe_unit_check',
+        sql`${table.unit}
+            IN ('g', 'ml', 'count')`),
+
+    index('recipe_ingredient_idx')
+        .on(table.ingredientId)
+]);
 
 export const dailyMenuItem = sqliteTable('daily_menu_item', {
     itemId: text('item_id').notNull().references(() => foodItem.id),
     menuId: text('menu_id').notNull().references(() => dailyMenu.id)
-});
+}, (table) => [
+    primaryKey({
+        columns: [table.menuId, table.itemId]
+    }),
+
+    index('daily_menu_item_food_idx')
+        .on(table.itemId)
+]);
