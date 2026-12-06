@@ -2,9 +2,19 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const workspacePackages = [
-  ['apps/mobile', '@bath-kokka/mobile', ['start', 'lint', 'typecheck']],
-  ['apps/web', '@bath-kokka/web', ['dev', 'build', 'lint', 'typecheck']],
-  ['apps/api', '@bath-kokka/api', ['dev', 'db:migrate:local', 'lint', 'typecheck']],
+  ['apps/mobile', '@bath-kokka/mobile', [
+    'start',
+    'web',
+    'build:web',
+    'lint',
+    'typecheck'
+  ]],
+  ['apps/api', '@bath-kokka/api', [
+    'dev',
+    'db:migrate:local',
+    'lint',
+    'typecheck'
+  ]],
   ['packages/shared-types', '@bath-kokka/shared-types', ['typecheck']],
   ['packages/validation', '@bath-kokka/validation', ['typecheck']],
   ['packages/api-client', '@bath-kokka/api-client', ['typecheck']]
