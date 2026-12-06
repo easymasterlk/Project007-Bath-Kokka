@@ -44,7 +44,7 @@ const SCOOP_RECT = { x: CX+58*sx, y: CY+157*sy, w:96*sx, h:97*sy };
 export default function BuffetMotionTest() {
   const {width} = useWindowDimensions();
   const k = Math.min(width-24,480)/SW;
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
   const running = useRef<Animated.CompositeAnimation|null>(null);
   const lock = useRef(false);
   const [ready,setReady] = useState(false);

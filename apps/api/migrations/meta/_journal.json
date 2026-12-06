@@ -8,6 +8,27 @@
       "when": 1796062615104,
       "tag": "0000_initial_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796313626466,
+      "tag": "0001_initial_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796379116847,
+      "tag": "0002_add_catalog_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796548517399,
+      "tag": "0003_fix_recipe_portion_size",
+      "breakpoints": true
     }
   ]
 }

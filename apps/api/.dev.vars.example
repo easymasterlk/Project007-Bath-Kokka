@@ -1,2 +1,8 @@
-# Placeholder only. Never store real values in a tracked file.
-# The baseline /health endpoints require no environment secrets.
+# Bath Kokka API - Local environment template
+# Copy this file to .dev.vars for local development.
+# Never commit real secrets to GitHub.
+
+APP_ENV=development
+
+# Firebase Authentication
+FIREBASE_PROJECT_ID=your-firebase-project-id

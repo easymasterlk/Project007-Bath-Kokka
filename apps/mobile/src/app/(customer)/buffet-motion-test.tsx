@@ -64,9 +64,9 @@ const POT_H = 145;
 export default function BuffetMotionTest() {
   const {width} = useWindowDimensions();
   const k = Math.max(0.1,Math.min(width-24,480)/SW);
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
   const running = useRef<Animated.CompositeAnimation|null>(null);
-  const row = useRef<ScrollView>(null);
+  const row = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const settle = useRef<ReturnType<typeof setTimeout>|null>(null);
   const lock = useRef(false);
   const mounted = useRef(true);
