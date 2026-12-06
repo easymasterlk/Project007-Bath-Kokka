@@ -55,9 +55,9 @@ type Draft = Partial<Record<Slot,Food>>;
 export default function BuffetFinal() {
   const {width} = useWindowDimensions();
   const k = Math.max(0.1,Math.min(width,480)/SW);
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
   const running = useRef<Animated.CompositeAnimation|null>(null);
-  const row = useRef<ScrollView>(null);
+  const row = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const settle = useRef<ReturnType<typeof setTimeout>|null>(null);
   const lock = useRef(false);
   const mounted = useRef(true);
@@ -156,7 +156,7 @@ export default function BuffetFinal() {
     setMessage(name+' removed.');
   }
   return <SafeAreaView style={{flex:1,backgroundColor:C.dark}}>
-    <StatusBar barStyle="light-content" backgroundColor={C.dark}/>
+    <StatusBar barStyle="light-content" />
     <View style={{flex:1,backgroundColor:C.dark}}>
       <Image source={A.background} resizeMode="cover" style={{position:'absolute',width:'100%',height:'100%',opacity:0.38}}/>
       <View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:'#1B0E08A6'}}/>

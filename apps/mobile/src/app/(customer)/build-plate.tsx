@@ -197,7 +197,7 @@ function ClayPot({ food, selected, disabled, k, onPress }: {food: Food; selected
 // setState calls or image-source replacements on individual frames.
 function SpriteMotion({ motion, k: stageK }: { motion: Motion; k: number }) {
   const k = stageK * CHARACTER_SCALE;
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
   const [loaded, setLoaded] = useState({ reach: false, serve: false, food: false });
   const [started, setStarted] = useState(false);
   const ready = loaded.reach && loaded.serve && loaded.food;
@@ -299,7 +299,7 @@ export default function BuildPlateScreen() {
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const scrollX = useRef(0);
   const reduceMotion = useRef(false);
   useEffect(() => {
