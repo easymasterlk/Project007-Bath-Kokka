@@ -4,8 +4,27 @@ import { exampleRoutes } from './routes/example.routes';
 import { ok, fail } from './utils/api-response';
 import { errorHandler } from './middleware/error-handler.middleware';
 import type { AppEnv } from './types/env';
-
+import type { MiddlewareHandler } from 'hono';
+import { FoodCategoryRoutes } from './routes/categories.routes';
 const app = new Hono<AppEnv>();
+
+////////////////////////////// temp until complete authentication middleware ///////////////////////////////////
+const adminGuard: MiddlewareHandler<AppEnv> =
+    async (context) => {
+        return context.json(
+            fail(
+                'AUTH_UNAVAILABLE',
+                'Admin authorization is not configured yet.'
+            ),
+            503
+        );
+    };
+
+app.route(
+    '/api/v1/admin/categories',
+    FoodCategoryRoutes(adminGuard)
+);
+////////////////////////////// temp until complete authentication middleware ///////////////////////////////////
 
 // Centralized error handling
 app.onError(errorHandler);
@@ -13,8 +32,7 @@ app.onError(errorHandler);
 // Handle undefined API routes
 app.notFound((context) => {
   return context.json(
-    fail('ROUTE_NOT_FOUND', 'The requested route was not found.'),
-    404
+    fail('ROUTE_NOT_FOUND', 'The requested route was not found.'), 404
   );
 });
 
@@ -73,3 +91,5 @@ app.get('/health/db', async (context) => {
 app.route('/api/v1/examples', exampleRoutes);
 
 export default app;
+
+app.route('/api/v1/admin/categories', FoodCategoryRoutes(adminGuard));

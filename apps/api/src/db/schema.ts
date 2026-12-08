@@ -72,10 +72,10 @@ export const staffPickupAssignments = sqliteTable('staff_pickup_assignments', {
 export const foodCategory = sqliteTable('food_category', {
     id: id(),
     categoryName: text('category_name').notNull(),
-    category_type: text('category_type').notNull()
+    categoryType: text('category_type').notNull()
 },  (table) => [
     unique('food_category_unique')
-        .on(table.categoryName, table.category_type),
+        .on(table.categoryName, table.categoryType),
 
     check('category_name_not_empty',
         sql`length(trim(${table.categoryName})) > 0`)
@@ -88,14 +88,15 @@ export const foodItem = sqliteTable('food_item', {
     id: id(),
     itemName: text('item_name').notNull(),
     itemCategory: text('item_category').notNull().references(() => foodCategory.id),
-    baseUnit: text('base_unit').notNull()
-},  (table) => [
-    check('item_name_not_empty',
-        sql`length(trim(${table.itemName})) > 0`),
+    baseUnit: text('base_unit').notNull(),
+    },  (table) => [
+        check('item_name_not_empty',
+            sql`length(trim(${table.itemName})) > 0`),
 
-    index('food_item_category_idx')
-        .on(table.itemCategory)
-]);
+        index('food_item_category_idx')
+            .on(table.itemCategory)
+        ]
+);
 
 
 export const ingredient = sqliteTable('ingredient', {

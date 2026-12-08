@@ -16,8 +16,7 @@ export function validateJson<T extends ZodType>(schema: T) {
           'VALIDATION_ERROR',
           'Invalid request data.',
           details
-        ),
-        400
+        ),400
       );
     }
   });
