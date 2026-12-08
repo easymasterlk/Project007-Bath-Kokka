@@ -29,6 +29,13 @@
       "when": 1796548517399,
       "tag": "0003_fix_recipe_portion_size",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796754676110,
+      "tag": "0004_extend_food_item",
+      "breakpoints": true
     }
   ]
 }

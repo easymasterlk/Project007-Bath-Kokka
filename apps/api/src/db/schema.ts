@@ -89,6 +89,9 @@ export const foodItem = sqliteTable('food_item', {
     itemName: text('item_name').notNull(),
     itemCategory: text('item_category').notNull().references(() => foodCategory.id),
     baseUnit: text('base_unit').notNull(),
+    description: text('description'),
+    isVegetarian: integer('is_vegetarian', {mode: 'boolean'}),
+    isActive: active()
     },  (table) => [
         check('item_name_not_empty',
             sql`length(trim(${table.itemName})) > 0`),

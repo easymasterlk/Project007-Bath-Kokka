@@ -2,6 +2,10 @@ import { eq } from 'drizzle-orm';
 import type { Database } from '../index';
 import { foodCategory, foodItem } from '../schema';
 
+
+
+/////////////////////////////////// Food Category ///////////////////////////////////
+
 // Get all food categories
 export async function getAllFoodCategories(db: Database) {
     return await db
@@ -21,12 +25,12 @@ export async function getFoodCategoryById(db: Database, id:string){
 }
 
 // Create a food category
-
-// Create a food category
-export async function createFoodCategory(db: Database,data: Pick<
-                                                                typeof foodCategory.$inferInsert,
-                                                                'categoryName' | 'categoryType'
-                                                            >){
+export async function createFoodCategory(db: Database,
+                                         data: Pick<
+                                                    typeof foodCategory.$inferInsert,
+                                                    'categoryName' | 'categoryType'
+                                                >
+                                        ){
     const result = await db
         .insert(foodCategory)
         .values({
@@ -44,7 +48,6 @@ export async function createFoodCategory(db: Database,data: Pick<
 
     return result[0] ?? null;
 }
-
 
 // Update a food category
 export async function updateFoodCategory(db:Database, id:string, data:Partial<Pick <typeof foodCategory.$inferInsert,'categoryName'|'categoryType'> >){
@@ -68,7 +71,17 @@ export async function categoryHasFoodItems(db:Database, categoryId:string){
     return result.length > 0;
 }
 
+/////////////////////////////////// Food Item ///////////////////////////////////
 
+type CreateFoodItemInput = {
+    itemName: string;
+    itemCategory: string;
+    baseUnit: string;
+    description: string;
+    isVegetarian: boolean;
+};
+
+type UpdateFoodItemInput = Partial<CreateFoodItemInput>;
 
 // Get all food items
 export async function getAllFoodItems(db: Database) {
@@ -95,13 +108,60 @@ export async function getFoodItemsByCategory(db:Database, categoryId:string){
     return result;
 }
 
+// Create a food item
+export async function createFoodItem(db:Database, data:CreateFoodItemInput){
+    const result = await db 
+                        .insert(foodItem)
+                        .values({
+                            id: crypto.randomUUID(),
+                            itemName: data.itemName,
+                            itemCategory: data.itemCategory,
+                            baseUnit: data.baseUnit,
+                            description: data.description,
+                            isVegetarian: data.isVegetarian,
+                            isActive: true
+                        })
+                        .returning()
+                    
+    return result[0] ?? null;
+}
+
+// Update a food item
+export async function updateFoodItem(db:Database, id:string, data:UpdateFoodItemInput){
+    const result = await db
+                    .update(foodItem)
+                    .set(data)
+                    .where(eq(foodItem.id, id))
+                    .returning();
+    
+    return result[0] ?? null;
+}
+
+// Deactivate a food item
+export async function deactivateFoodItem(db:Database, id:string){
+    const result = await db
+                    .update(foodItem)
+                    .set({
+                        isActive: false
+                    })
+                    .where(eq(foodItem.id, id))
+                    .returning();
+
+    return result[0] ?? null;                
+}
+
+
 // Get food items with category information
 export async function getFoodsWithCategories(db: Database) {
     const result = await db
                     .select({
                         id: foodItem.id,
                         itemName: foodItem.itemName,
+                        itemCategory: foodItem.itemCategory,
                         baseUnit: foodItem.baseUnit,
+                        description: foodItem.description,
+                        isVegetarian: foodItem.isVegetarian,
+                        isActive: foodItem.isActive,
                         categoryName: foodCategory.categoryName,
                         categoryType: foodCategory.categoryType
                     })

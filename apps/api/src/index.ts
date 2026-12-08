@@ -1,6 +1,7 @@
 
 import { Hono } from 'hono';
 import { exampleRoutes } from './routes/example.routes';
+import { FoodItemRoutes } from './routes/food-items.routes';
 import { ok, fail } from './utils/api-response';
 import { errorHandler } from './middleware/error-handler.middleware';
 import type { AppEnv } from './types/env';
@@ -23,6 +24,11 @@ const adminGuard: MiddlewareHandler<AppEnv> =
 app.route(
     '/api/v1/admin/categories',
     FoodCategoryRoutes(adminGuard)
+);
+
+app.route(
+    '/api/v1/admin/foods',
+    FoodItemRoutes(adminGuard)
 );
 ////////////////////////////// temp until complete authentication middleware ///////////////////////////////////
 
