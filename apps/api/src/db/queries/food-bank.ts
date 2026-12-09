@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { eq, and, isNotNull, sql  } from 'drizzle-orm';
 import type { Database } from '../index';
-import { foodCategory, foodItem } from '../schema';
+import { foodCategory, foodItem, ingredient, recipeIngredient } from '../schema';
 
 
 
@@ -169,4 +169,113 @@ export async function getFoodsWithCategories(db: Database) {
                     .innerJoin(foodCategory, eq(foodItem.itemCategory, foodCategory.id));
 
     return result;
+}
+
+// Get food items eligible for new daily menus
+export async function getAvailableFoodItems(db: Database) {
+    return await db
+        .select()
+        .from(foodItem)
+        .where(
+            and(
+                eq(foodItem.isActive, true),
+                isNotNull(foodItem.isVegetarian),
+                sql`length(trim(${foodItem.description})) > 0`
+            )
+        );
+}
+
+/////////////////////////////////// Ingredient ///////////////////////////////////
+
+type CreateIngredientInput = {
+    ingredientName: string;
+    ingredientCategory: string;
+    baseUnit: 'g' | 'ml' | 'count';
+};
+
+type UpdateIngredientInput = Partial<CreateIngredientInput>;
+
+// Get all ingredients
+export async function getAllIngredients(db: Database) {
+    return await db
+        .select()
+        .from(ingredient);
+}
+
+// Get ingredient by ID
+export async function getIngredientById(
+    db: Database,
+    id: string
+) {
+    const result = await db
+        .select()
+        .from(ingredient)
+        .where(eq(ingredient.id, id))
+        .limit(1);
+
+    return result[0] ?? null;
+}
+
+// Create an ingredient
+export async function createIngredient(
+    db: Database,
+    data: CreateIngredientInput
+) {
+    const result = await db
+        .insert(ingredient)
+        .values({
+            id: crypto.randomUUID(),
+            ingredientName: data.ingredientName,
+            ingredientCategory: data.ingredientCategory,
+            baseUnit: data.baseUnit
+        })
+        .returning();
+
+    return result[0] ?? null;
+}
+
+// Update an ingredient
+export async function updateIngredient(
+    db: Database,
+    id: string,
+    data: UpdateIngredientInput
+) {
+    const result = await db
+        .update(ingredient)
+        .set(data)
+        .where(eq(ingredient.id, id))
+        .returning();
+
+    return result[0] ?? null;
+}
+
+// Check whether an ingredient is used in recipes
+export async function ingredientHasRecipes(
+    db: Database,
+    ingredientId: string
+) {
+    const result = await db
+        .select({
+            id: recipeIngredient.id
+        })
+        .from(recipeIngredient)
+        .where(
+            eq(recipeIngredient.ingredientId, ingredientId)
+        )
+        .limit(1);
+
+    return result.length > 0;
+}
+
+// Delete an ingredient
+export async function deleteIngredient(
+    db: Database,
+    id: string
+) {
+    const result = await db
+        .delete(ingredient)
+        .where(eq(ingredient.id, id))
+        .returning();
+
+    return result[0] ?? null;
 }
