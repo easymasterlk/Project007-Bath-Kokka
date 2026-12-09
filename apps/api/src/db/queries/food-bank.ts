@@ -185,6 +185,25 @@ export async function getAvailableFoodItems(db: Database) {
         );
 }
 
+// Add an eligible food item to a daily menu
+export async function addAvailableFoodItemToMenu(
+    db: Database,
+    menuId: string,
+    itemId: string
+) {
+    const result = await db.run(sql`
+        INSERT INTO daily_menu_item (menu_id, item_id)
+        SELECT ${menuId}, id
+        FROM food_item
+        WHERE id = ${itemId}
+          AND is_active = 1
+          AND is_vegetarian IS NOT NULL
+          AND length(trim(description)) > 0
+    `);
+
+    return result.meta.changes > 0;
+}
+
 /////////////////////////////////// Ingredient ///////////////////////////////////
 
 type CreateIngredientInput = {
