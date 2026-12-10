@@ -11,11 +11,11 @@ VALUES
 -- 2. Food Items
 
 INSERT OR IGNORE INTO food_item
-(id, item_name, item_category, base_unit)
+(id, item_name, item_category, base_unit, description, is_vegetarian, is_active)
 VALUES
-('F001', 'White Rice', 'FC001', 'g'),
-('F002', 'Dhal Curry', 'FC002', 'g'),
-('F003', 'Chicken Curry', 'FC003', 'g');
+('F001', 'White Rice', 'FC001', 'g', 'Steamed white rice', 1, 1),
+('F002', 'Dhal Curry', 'FC002', 'g', 'Dhal curry prepared with coconut milk', 1, 1),
+('F003', 'Chicken Curry', 'FC003', 'g', 'Chicken curry', 0, 1);
 
 
 -- 3. Ingredients

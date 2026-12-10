@@ -21,3 +21,6 @@ coverage/
 # The Technical Lead creates and commits one root package-lock.json.
 apps/*/package-lock.json
 packages/*/package-lock.json
+
+# Local database backups
+apps/*-before-migration.sql

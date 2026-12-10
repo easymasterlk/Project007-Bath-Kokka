@@ -103,5 +103,3 @@ app.get('/health/db', async (context) => {
 app.route('/api/v1/examples', exampleRoutes);
 
 export default app;
-
-app.route('/api/v1/admin/categories', FoodCategoryRoutes(adminGuard));
