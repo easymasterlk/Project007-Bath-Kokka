@@ -36,6 +36,13 @@
       "when": 1796754676110,
       "tag": "0004_extend_food_item",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796883947169,
+      "tag": "0005_ingredient_validation",
+      "breakpoints": true
     }
   ]
 }

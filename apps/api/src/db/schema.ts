@@ -112,7 +112,13 @@ export const ingredient = sqliteTable('ingredient', {
         sql`length(trim(${table.ingredientName})) > 0`),
 
     check('ingredient_base_unit_check',
-        sql`${table.baseUnit} IN ('g', 'ml', 'count')`)
+        sql`${table.baseUnit} IN ('g', 'ml', 'count')`),
+
+    uniqueIndex('ingredient_name_category_uq')
+        .on(
+            sql`lower(trim(${table.ingredientName}))`,
+            sql`lower(trim(${table.ingredientCategory}))`
+        )
 ]);
 
 

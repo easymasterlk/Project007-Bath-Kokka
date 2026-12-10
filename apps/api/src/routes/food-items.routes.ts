@@ -6,7 +6,7 @@ import { createDb } from '../db';
 import { getAllFoodItems, getFoodItemById, getFoodItemsByCategory, getFoodCategoryById, createFoodItem, updateFoodItem, deactivateFoodItem } from '../db/queries/food-bank';
 import { foodItemIdSchema, foodItemCategoryFilterSchema, createFoodItemSchema, updateFoodItemSchema } from '../schemas/food-items.schema';
 import { ok, fail } from '../utils/api-response';
-
+import { getFoodRecipes } from './recipes.routes';
 
 export function FoodItemRoutes(adminGuard: MiddlewareHandler<AppEnv>) {
     const foodItemRoutes = new Hono<AppEnv>();
@@ -352,6 +352,11 @@ export function FoodItemRoutes(adminGuard: MiddlewareHandler<AppEnv>) {
         );
     });
 
+    // Protect all food item routes
+    foodItemRoutes.use('*', adminGuard);
+
+    // GET - Get recipes for a food item
+    foodItemRoutes.get('/:id/recipes', getFoodRecipes);
 
 
     return foodItemRoutes;

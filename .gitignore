@@ -24,3 +24,6 @@ packages/*/package-lock.json
 
 # Local database backups
 apps/*-before-migration.sql
+
+# Test files
+apps/api/src/category-test.local.ts

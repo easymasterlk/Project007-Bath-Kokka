@@ -3,9 +3,27 @@ import { Hono } from 'hono';
 import type { MiddlewareHandler } from 'hono';
 import type { AppEnv } from '../types/env';
 import { createDb } from '../db';
-import { getAllIngredients, getIngredientById, createIngredient, updateIngredient, ingredientHasRecipes, deleteIngredient } from '../db/queries/food-bank';
-import { ingredientIdSchema, createIngredientSchema, updateIngredientSchema } from '../schemas/ingredients.schema';
-import { ok, fail } from '../utils/api-response';
+import {
+     getAllIngredients, 
+     getIngredientById, 
+     createIngredient, 
+     updateIngredient, 
+     ingredientHasRecipes, 
+     deleteIngredient
+} from '../db/queries/food-bank';
+
+import { 
+    ingredientIdSchema, 
+    createIngredientSchema, 
+    updateIngredientSchema 
+} from '../schemas/ingredients.schema';
+
+import { 
+    ok, 
+    fail 
+} from '../utils/api-response';
+
+import { AppError } from '../utils/app-error';
 
 
 export function IngredientRoutes(
@@ -83,14 +101,17 @@ export function IngredientRoutes(
             .catch(() => null);
 
         // Validate ingredient data
-        const validation =
-            createIngredientSchema.safeParse(body);
-
-        if (!validation.success) {
+        const bodyValidation = createIngredientSchema.safeParse(body);
+        if (!bodyValidation.success) {
             return context.json(
                 fail(
                     'VALIDATION_ERROR',
-                    'Invalid ingredient data.'
+                    'Invalid ingredient data.',
+                    bodyValidation.error.issues.map(issue => ({
+                        field: issue.path.join('.'),
+                        message: issue.message
+                    }))
+
                 ), 400
             );
         }
@@ -101,8 +122,8 @@ export function IngredientRoutes(
         // Create ingredient
         const item = await createIngredient(
             db,
-            validation.data
-        );
+            bodyValidation.data
+        ).catch(handleIngredientWriteError);;
 
         if (!item) {
             throw new Error('Ingredient insertion failed.');
@@ -196,7 +217,7 @@ export function IngredientRoutes(
             db,
             idValidation.data,
             bodyValidation.data
-        );
+        ).catch(handleIngredientWriteError);;
 
         if (!item) {
             return context.json(
@@ -324,4 +345,28 @@ function isForeignKeyError(error: unknown): boolean {
     }
 
     return false;
+}
+
+
+function handleIngredientWriteError(error: unknown): never {
+
+    let current = error;
+
+    while (current instanceof Error) {
+
+        if (
+            current.message.includes('UNIQUE constraint failed') &&
+            current.message.includes('ingredient_name_category_uq')
+        ) {
+            throw new AppError(
+                'INGREDIENT_ALREADY_EXISTS',
+                'This ingredient already exists in this category.',
+                409
+            );
+        }
+
+        current = current.cause;
+    }
+
+    throw error;
 }
