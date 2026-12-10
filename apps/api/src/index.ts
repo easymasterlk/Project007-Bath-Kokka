@@ -1,11 +1,42 @@
 
 import { Hono } from 'hono';
 import { exampleRoutes } from './routes/example.routes';
+import { FoodItemRoutes } from './routes/food-items.routes';
 import { ok, fail } from './utils/api-response';
 import { errorHandler } from './middleware/error-handler.middleware';
 import type { AppEnv } from './types/env';
-
+import type { MiddlewareHandler } from 'hono';
+import { FoodCategoryRoutes } from './routes/categories.routes';
+import { IngredientRoutes } from './routes/ingredients.routes';
 const app = new Hono<AppEnv>();
+
+////////////////////////////// temp until complete authentication middleware ///////////////////////////////////
+const adminGuard: MiddlewareHandler<AppEnv> =
+    async (context) => {
+        return context.json(
+            fail(
+                'AUTH_UNAVAILABLE',
+                'Admin authorization is not configured yet.'
+            ),
+            503
+        );
+    };
+
+app.route(
+    '/api/v1/admin/categories',
+    FoodCategoryRoutes(adminGuard)
+);
+
+app.route(
+    '/api/v1/admin/foods',
+    FoodItemRoutes(adminGuard)
+);
+
+app.route(
+    '/api/v1/admin/ingredients',
+    IngredientRoutes(adminGuard)
+);
+////////////////////////////// temp until complete authentication middleware ///////////////////////////////////
 
 // Centralized error handling
 app.onError(errorHandler);
@@ -13,8 +44,7 @@ app.onError(errorHandler);
 // Handle undefined API routes
 app.notFound((context) => {
   return context.json(
-    fail('ROUTE_NOT_FOUND', 'The requested route was not found.'),
-    404
+    fail('ROUTE_NOT_FOUND', 'The requested route was not found.'), 404
   );
 });
 
